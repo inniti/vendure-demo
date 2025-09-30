@@ -9,5 +9,9 @@
     },
     "composite": true
   },
-  "include": ["src/plugins/**/dashboard/*", "src/gql/**/*.ts"]
+  "include": [
+    "src/plugins/**/dashboard/**/*",
+    "src/gql/**/*.ts",
+    "src/plugins/yanacms/blocks.ts"
+  ]
 }

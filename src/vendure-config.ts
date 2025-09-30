@@ -20,7 +20,8 @@ import { DemoModePlugin } from "./plugins/demo-mode/demo-mode-plugin";
 import { InnitiStorefrontPlugin } from "./plugins/inniti-storefront/inniti-storefront.plugin";
 import { LandingPagePlugin } from "./plugins/landing-page/landing-page-plugin";
 import { RoutesPlugin } from "./plugins/routes/routes.plugin";
-import { StorefrontPlugin } from "./plugins/storefront/storefront.plugin";
+// import { StorefrontPlugin } from "./plugins/storefront/storefront.plugin";
+import { YanacmsPlugin } from "./plugins/yanacms/yanacms.plugin";
 
 const PUBLIC_URL = process.env.PUBLIC_URL;
 const STOREFRONT_URL = process.env.STOREFRONT_URL;
@@ -121,7 +122,45 @@ export const config: VendureConfig = {
       },
     }),
     RoutesPlugin.init({}),
-    // StorefrontPlugin.init({}),
+    YanacmsPlugin.init({
+      blockDefinitions: [
+        {
+          type: "hero",
+          label: [{ languageCode: LanguageCode.en, value: "Hero" }],
+          fields: [
+            {
+              name: "headline",
+              type: "string",
+              label: [{ languageCode: LanguageCode.en, value: "Headline" }],
+            },
+            {
+              name: "cta_link",
+              type: "string",
+              label: [{ languageCode: LanguageCode.en, value: "CTA Link" }],
+            },
+            {
+              name: "cta_label",
+              type: "string",
+              label: [{ languageCode: LanguageCode.en, value: "CTA Label" }],
+            },
+            {
+              name: "image",
+              type: "assets",
+            },
+          ],
+        },
+        {
+          type: "prose",
+          label: [{ languageCode: LanguageCode.en, value: "Text" }],
+          fields: [
+            {
+              name: "content",
+              type: "richtext",
+            },
+          ],
+        },
+      ],
+    }),
   ],
   schedulerOptions: {
     tasks: [
